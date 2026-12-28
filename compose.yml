@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:19.0
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-knowledge_hub}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      KNOWLEDGE_MIGRATOR_PASSWORD: ${KNOWLEDGE_MIGRATOR_PASSWORD:?set KNOWLEDGE_MIGRATOR_PASSWORD}
+      KNOWLEDGE_INGEST_PASSWORD: ${KNOWLEDGE_INGEST_PASSWORD:?set KNOWLEDGE_INGEST_PASSWORD}
+      KNOWLEDGE_RETRIEVE_PASSWORD: ${KNOWLEDGE_RETRIEVE_PASSWORD:?set KNOWLEDGE_RETRIEVE_PASSWORD}
+    volumes:
+      - kh-pgdata:/var/lib/postgresql
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - kh-internal
+    restart: unless-stopped
+
+  migrate:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["knowledge-hub", "migrate"]
+    environment:
+      KNOWLEDGE_DB_HOST: postgres
+      KNOWLEDGE_DB_PORT: "5432"
+      KNOWLEDGE_DB_NAME: ${POSTGRES_DB:-knowledge_hub}
+      KNOWLEDGE_MIGRATOR_PASSWORD: ${KNOWLEDGE_MIGRATOR_PASSWORD}
+      KNOWLEDGE_RETRIEVE_PASSWORD: ${KNOWLEDGE_RETRIEVE_PASSWORD}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - kh-internal
+    restart: "no"
+
+  ingest:
+    profiles: ["ingest"]
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["knowledge-hub", "ingest", "/library", "--collection", "${KNOWLEDGE_INGEST_COLLECTION:-required}"]
+    environment:
+      KNOWLEDGE_DB_HOST: postgres
+      KNOWLEDGE_DB_PORT: "5432"
+      KNOWLEDGE_DB_NAME: ${POSTGRES_DB:-knowledge_hub}
+      KNOWLEDGE_INGEST_PASSWORD: ${KNOWLEDGE_INGEST_PASSWORD}
+      KNOWLEDGE_RETRIEVE_PASSWORD: ${KNOWLEDGE_RETRIEVE_PASSWORD}
+      KNOWLEDGE_LIBRARY_PATH: /library
+    volumes:
+      - ${KNOWLEDGE_LIBRARY_PATH:-/var/empty}:/library:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - kh-internal
+    restart: "no"
+
+volumes:
+  kh-pgdata:
+
+networks:
+  kh-internal:
+    driver: bridge

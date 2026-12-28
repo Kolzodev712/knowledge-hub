@@ -1,0 +1,22 @@
+{
+  "clients": [
+    {
+      "client_id": "example-remote",
+      "allowed_collections": ["demo"],
+      "external_model_disclosure": true,
+      "local_inference": false,
+      "allow_export": false,
+      "search_limit_max": 6,
+      "read_chars_max": 4000
+    },
+    {
+      "client_id": "example-local",
+      "allowed_collections": ["demo"],
+      "external_model_disclosure": false,
+      "local_inference": true,
+      "allow_export": false,
+      "search_limit_max": 6,
+      "read_chars_max": 4000
+    }
+  ]
+}

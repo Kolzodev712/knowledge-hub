@@ -1,0 +1,42 @@
+# Optional overlay: authenticated Streamable HTTP on loopback.
+# Usage: docker compose -f compose.yml -f compose.http.yml up -d
+services:
+  knowledge-hub:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["knowledge-hub", "serve", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8765"]
+    environment:
+      KNOWLEDGE_DB_HOST: postgres
+      KNOWLEDGE_DB_PORT: "5432"
+      KNOWLEDGE_DB_NAME: ${POSTGRES_DB:-knowledge_hub}
+      KNOWLEDGE_RETRIEVE_PASSWORD: ${KNOWLEDGE_RETRIEVE_PASSWORD}
+      KNOWLEDGE_CLIENT_ID: ${KNOWLEDGE_CLIENT_ID:-}
+      KNOWLEDGE_CLIENTS_PATH: /clients/clients.json
+      KNOWLEDGE_FETCH_ENABLED: "false"
+      KNOWLEDGE_MCP_TRANSPORT: streamable-http
+      KNOWLEDGE_MCP_HOST: 0.0.0.0
+      KNOWLEDGE_MCP_PORT: "8765"
+      KNOWLEDGE_MCP_TOKEN: ${KNOWLEDGE_MCP_TOKEN:?set KNOWLEDGE_MCP_TOKEN}
+      KNOWLEDGE_MCP_ALLOW_NON_LOOPBACK: "true"
+      KNOWLEDGE_MCP_ALLOWED_ORIGINS: ${KNOWLEDGE_MCP_ALLOWED_ORIGINS:-http://127.0.0.1,http://localhost}
+    volumes:
+      - ${KNOWLEDGE_CLIENTS_PATH:-./src/knowledge_hub/resources/config/clients.example.json}:/clients/clients.json:ro
+    ports:
+      - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: ["CMD", "knowledge-hub", "status", "--json"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - kh-internal
+    restart: unless-stopped

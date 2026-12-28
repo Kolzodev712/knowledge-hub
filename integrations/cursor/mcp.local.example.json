@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "knowledge-hub": {
+      "command": "/absolute/path/to/knowledge-hub/.venv/bin/knowledge-hub",
+      "args": ["serve", "--transport", "stdio"],
+      "env": {
+        "KNOWLEDGE_CLIENT_ID": "example-local",
+        "KNOWLEDGE_CLIENTS_PATH": "/absolute/path/outside/git/clients.json",
+        "KNOWLEDGE_RETRIEVE_DSN": "postgresql://kh_retrieve:replace-me@127.0.0.1:5432/knowledge_hub"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.mcp.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Private knowledge assets — never commit
+engineering-library/
+library/
+private-library/
+private-knowledge/
+books/
+research/
+internal-docs/
+source-library/
+*.pdf
+*.epub
+*.docx
+!demo/*.md
+
+# Derived knowledge
+data/
+var/
+cache/
+indexes/
+embeddings/
+dumps/
+*.dump
+*.sql.gz
+pgdata/
+postgres-data/
+
+# Local registries containing paths or confidential metadata
+config/library-catalog.local.json
+config/sources.local.json
+config/retrieval-policy.local.json
+clients.json
+*.local.json
+*.private.json
+
+# Ingestion logs that may contain private excerpts
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

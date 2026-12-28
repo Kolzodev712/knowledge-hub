@@ -1,0 +1,8 @@
+{
+  "notes": [
+    "Optional documentation provider registry. Empty by default.",
+    "A registry entry is not proof that content has been retrieved or verified.",
+    "Live fetching is excluded from the supported release."
+  ],
+  "sources": []
+}

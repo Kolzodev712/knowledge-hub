@@ -1,0 +1,10 @@
+{
+  "search_limit_default": 6,
+  "search_limit_max": 12,
+  "excerpt_chars": 700,
+  "source_diversity": 3,
+  "notes": [
+    "Runtime limits are controlled by environment variables, not by this template alone.",
+    "Scores are ranking values, not factual confidence."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "scenarios": [
+    {"id": "procedure-lockout", "query": "badge code cold-store bay", "collection": "demo", "expected_source_title": "operating procedure", "expected_marker": "BAY-LOCK-17", "k": 6},
+    {"id": "equipment-startup", "query": "spindle selector bench lathe", "collection": "demo", "expected_source_title": "equipment manual", "expected_marker": "HL204-IDLE", "k": 6},
+    {"id": "identifier", "query": "HL204-WK-09", "collection": "demo", "expected_source_title": "equipment manual", "expected_marker": "HL204-WK-09", "k": 6},
+    {"id": "reference-error", "query": "Riverlink checksum fails", "collection": "demo", "expected_source_title": "technical reference", "expected_marker": "RL-E19", "k": 6},
+    {"id": "research-note", "query": "moss plot stayed heavier", "collection": "demo", "expected_source_title": "research note", "expected_marker": "MOSS-E-12", "k": 6},
+    {"id": "spanish-prose", "query": "sala de bombas", "collection": "demo", "expected_source_title": "nota operativa es", "expected_marker": "sala de bombas", "k": 6},
+    {"id": "non-english-identifier", "query": "BOMBA-SUR-08", "collection": "demo", "expected_source_title": "nota operativa es", "expected_marker": "BOMBA-SUR-08", "k": 6},
+    {"id": "tail-excerpt", "query": "drain tray CS-19", "collection": "demo", "expected_source_title": "operating procedure", "expected_marker": "CS-19", "k": 6},
+    {"id": "collection-filter", "query": "BAY-LOCK-17", "collection": "demo", "expected_source_title": "operating procedure", "expected_marker": "BAY-LOCK-17", "k": 6}
+  ]
+}

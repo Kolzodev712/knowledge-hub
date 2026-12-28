@@ -1,0 +1,6 @@
+# Optional overlay: publish PostgreSQL on loopback for host-side administration.
+# Usage: docker compose -f compose.yml -f compose.host-admin.yml up -d postgres
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"

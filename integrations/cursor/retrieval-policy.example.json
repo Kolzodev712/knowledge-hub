@@ -1,0 +1,12 @@
+{
+  "client_id": "example-remote",
+  "allowed_collections": ["demo"],
+  "external_model_disclosure": true,
+  "local_inference": false,
+  "allow_export": false,
+  "notes": [
+    "A local Cursor connection does not imply local model inference.",
+    "Enable external-model disclosure only after reviewing source rights and client policy.",
+    "The synthetic demonstration collection is demo. Keep a personal collection and private library separate from this example."
+  ]
+}

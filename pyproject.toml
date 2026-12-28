@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-hub"
+version = "0.3.1"
+description = "Self-hosted service for indexing user-provided documents and exposing controlled, source-grounded retrieval to AI agents."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Nikola Kolev" }]
+dependencies = [
+  "mcp==2.4.1",
+  "psycopg[binary,pool]==3.3.11",
+  "pypdf==7.4.2",
+  "fonttools==4.69.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "anyio==4.16.0",
+  "build==1.6.1",
+]
+release = [
+  "pip-audit==2.10.1",
+  "pip-licenses==6.0.2",
+]
+
+[project.scripts]
+knowledge-hub = "knowledge_hub.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+knowledge_hub = [
+  "py.typed",
+  "resources/README.md",
+  "resources/__init__.py",
+  "resources/migrations/001_schema.sql",
+  "resources/migrations/002_privileges.sql",
+  "resources/migrations/003_admin_reads.sql",
+  "resources/migrations/004_collections_policy.sql",
+  "resources/migrations/005_privileges.sql",
+  "resources/migrations/006_release_hardening.sql",
+  "resources/migrations/007_version_lifecycle.sql",
+  "resources/config/authoritative-sources.json",
+  "resources/config/clients.example.json",
+  "resources/config/domains.json",
+  "resources/config/retrieval-policy.example.json",
+  "resources/config/sources.example.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+markers = [
+  "integration: tests that require a live PostgreSQL instance",
+]
